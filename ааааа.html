@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Задание 1: Подсчет слова</title>
+</head>
+<body>
+<h2>Задание 1: Подсчет слова из массива букв</h2>
+<button onclick="runTask()">Запустить</button>
+<p id="result"></p>
+
+<script>
+function runTask() {
+    const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+    const size = 30;
+    const A = [];
+    for (let i = 0; i < size; i++) {
+        A[i] = [];
+        for (let j = 0; j < size; j++) {
+            A[i][j] = alphabet[Math.floor(Math.random() * alphabet.length)];
+        }
+    }
+
+    const word = prompt("Введите слово:").toLowerCase();
+
+    const letterCounts = {};
+    for (let row of A) {
+        for (let letter of row) {
+            letterCounts[letter] = (letterCounts[letter] || 0) + 1;
+        }
+    }
+
+    let count = Infinity;
+    const uniqueLetters = new Set(word);
+    for (let ch of uniqueLetters) {
+        const available = letterCounts[ch] || 0;
+        const needed = [...word].filter(c => c === ch).length;
+        count = Math.min(count, Math.floor(available / needed));
+    }
+
+    if (count === Infinity) count = 0;
+
+    document.getElementById('result').textContent = `Можно составить слово ${count} раз(а).`;
+}
+</script>
+</body>
+</html>

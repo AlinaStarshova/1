@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Поиск реже встречающегося числа</title>
+</head>
+<body>
+<h2>Создание массива 15x15 и поиск числа, которое встречается реже всего</h2>
+<button onclick="runTask()">Запустить</button>
+<p id="result"></p>
+
+<script>
+function runTask() {
+    // Создаем массив 15x15 с числами от 0 до 50
+    const A = [];
+    for (let i = 0; i < 15; i++) {
+        A[i] = [];
+        for (let j = 0; j < 15; j++) {
+            A[i][j] = Math.floor(Math.random() * 51); // 0-50 включительно
+        }
+    }
+
+    // Подсчет частот
+    const frequency = {};
+    for (let row of A) {
+        for (let num of row) {
+            frequency[num] = (frequency[num] || 0) + 1;
+        }
+    }
+
+    // Находим число с минимальной частотой
+    let minFreq = Infinity;
+    let leastFrequentNum = null;
+    for (let num in frequency) {
+        if (frequency[num] < minFreq) {
+            minFreq = frequency[num];
+            leastFrequentNum = num;
+        }
+    }
+
+    // Вывод результата
+    document.getElementById('result').textContent = 
+        `Число, встречающееся реже всего: ${leastFrequentNum} (встречается ${minFreq} раз)`;
+}
+</script>
+</body>
+</html>
